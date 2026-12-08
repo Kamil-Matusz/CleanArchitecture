@@ -52,7 +52,7 @@ dotnet new clean-onion -n MyProject
 ```
 MyProject/
 ├── MyProject.Core/
-│   └── Extensions.cs
+│   └── MyProject.Core.csproj
 ├── MyProject.Application/
 │   └── Extensions.cs
 ├── MyProject.Infrastructure/
@@ -73,7 +73,7 @@ dotnet new uninstall My.CleanArchitecture.Pack
 
 - **Runtime**: .NET 8 / .NET 9 / .NET 10
 - **Framework**: ASP.NET Core Web API
-- **API Documentation**: Microsoft.AspNetCore.OpenApi (built-in OpenAPI support)
+- **API Documentation**: Microsoft.AspNetCore.OpenApi (.NET 9 / .NET 10), Swashbuckle (.NET 8)
 - **DI**: `Microsoft.Extensions.DependencyInjection`
 - **Language**: C# with nullable reference types enabled
 

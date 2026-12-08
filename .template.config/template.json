@@ -27,6 +27,10 @@
     }
   ],
   "symbols": {
+    "IsNet8": {
+      "type": "computed",
+      "value": "(Framework == \"net8.0\")"
+    },
     "Framework": {
       "type": "parameter",
       "description": "The target framework for the project.",

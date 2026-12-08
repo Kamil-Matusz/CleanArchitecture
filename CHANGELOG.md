@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- .NET 11 support (`--Framework net11.0`); .NET 10 LTS remains the default
 ### Changed
 - Updated `Microsoft.AspNetCore.OpenApi` to 10.0.16 (.NET 10) and 9.0.23 (.NET 9); removes the vulnerable transitive `Microsoft.OpenApi` 2.0.0 (GHSA-v5pm-xwqc-g5wc)
 - Core layer has no external dependencies; removed `AddCore()` (Core holds no DI registrations)

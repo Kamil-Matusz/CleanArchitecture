@@ -1,4 +1,4 @@
-# Clean Architecture Template for .NET 8 / .NET 9 / .NET 10
+# Clean Architecture Template for .NET 8 / .NET 9 / .NET 10 / .NET 11
 
 A lightweight, opinionated **`dotnet new` project template** for ASP.NET Core Web API applications following the principles of Clean Architecture (Onion Architecture).
 
@@ -33,7 +33,7 @@ Api → Infrastructure → Application → Core
 
 ## Requirements
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10) (recommended, LTS), [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9), or [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10) (recommended, LTS), [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11), [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9), or [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8)
 
 ## Installation
 
@@ -52,7 +52,7 @@ dotnet new clean-onion -n MyProject
 ```
 MyProject/
 ├── MyProject.Core/
-│   └── Extensions.cs
+│   └── MyProject.Core.csproj
 ├── MyProject.Application/
 │   └── Extensions.cs
 ├── MyProject.Infrastructure/
@@ -71,9 +71,9 @@ dotnet new uninstall My.CleanArchitecture.Pack
 
 ## Technology Stack
 
-- **Runtime**: .NET 8 / .NET 9 / .NET 10
+- **Runtime**: .NET 8 / .NET 9 / .NET 10 / .NET 11
 - **Framework**: ASP.NET Core Web API
-- **API Documentation**: Microsoft.AspNetCore.OpenApi (built-in OpenAPI support)
+- **API Documentation**: Microsoft.AspNetCore.OpenApi (.NET 9 / .NET 10 / .NET 11), Swashbuckle (.NET 8)
 - **DI**: `Microsoft.Extensions.DependencyInjection`
 - **Language**: C# with nullable reference types enabled
 

@@ -4,9 +4,43 @@ on:
   push:
     branches:
       - main
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
+  verify:
+    name: Verify template (${{ matrix.framework }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [net11.0, net10.0, net9.0, net8.0]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Pack template
+        run: dotnet pack CleanArchitecture.Template.csproj -c Release -o ./dist -p:PackageVersion=0.0.0-ci
+
+      - name: Install template
+        run: dotnet new install ./dist/My.CleanArchitecture.Pack.0.0.0-ci.nupkg
+
+      - name: Scaffold project
+        run: dotnet new clean-onion -n Smoke -o ./smoke --Framework ${{ matrix.framework }}
+
+      - name: Build scaffolded project
+        run: dotnet build ./smoke/Smoke.sln -warnaserror
+
   publish:
+    needs: verify
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

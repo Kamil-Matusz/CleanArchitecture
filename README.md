@@ -1,4 +1,4 @@
-# Clean Architecture Template for .NET 8 / .NET 9 / .NET 10
+# Clean Architecture Template for .NET 8 / .NET 9 / .NET 10 / .NET 11
 
 [![NuGet](https://img.shields.io/nuget/v/My.CleanArchitecture.Pack?label=NuGet&logo=nuget)](https://www.nuget.org/packages/My.CleanArchitecture.Pack)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/My.CleanArchitecture.Pack?label=Downloads)](https://www.nuget.org/packages/My.CleanArchitecture.Pack)
@@ -37,7 +37,7 @@ Api → Infrastructure → Application → Core
 
 ## Requirements
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10) (recommended, LTS), [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9), or [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10) (recommended, LTS), [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11), [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9), or [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8)
 
 ## NuGet Package
 
@@ -92,6 +92,7 @@ By default, the template targets **.NET 10** (LTS). You can choose a different f
 | Command | Target Framework |
 |---|---|
 | `dotnet new clean-onion -n MyProject` | .NET 10 (default) |
+| `dotnet new clean-onion -n MyProject --Framework net11.0` | .NET 11 |
 | `dotnet new clean-onion -n MyProject --Framework net10.0` | .NET 10 LTS |
 | `dotnet new clean-onion -n MyProject --Framework net9.0` | .NET 9 |
 | `dotnet new clean-onion -n MyProject --Framework net8.0` | .NET 8 LTS |
@@ -101,7 +102,7 @@ By default, the template targets **.NET 10** (LTS). You can choose a different f
 ```
 MyProject/
 ├── MyProject.Core/
-│   └── Extensions.cs
+│   └── MyProject.Core.csproj
 ├── MyProject.Application/
 │   └── Extensions.cs
 ├── MyProject.Infrastructure/
@@ -126,9 +127,9 @@ MyProject/
 
 ## Technology Stack
 
-- **Runtime**: .NET 8 / .NET 9 / .NET 10
+- **Runtime**: .NET 8 / .NET 9 / .NET 10 / .NET 11
 - **Framework**: ASP.NET Core Web API
-- **API Documentation**: Microsoft.AspNetCore.OpenApi (built-in OpenAPI support)
+- **API Documentation**: Microsoft.AspNetCore.OpenApi (.NET 9 / .NET 10 / .NET 11), Swashbuckle (.NET 8)
 - **DI**: `Microsoft.Extensions.DependencyInjection`
 - **Language**: C# with nullable reference types enabled
 

@@ -7,12 +7,14 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <!--#if (Framework == "net10.0")-->
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.7"/>
+        <!--#if (Framework == "net11.0")-->
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1"/>
+        <!--#elseif (Framework == "net10.0")-->
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16"/>
         <!--#elseif (Framework == "net9.0")-->
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.15"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.23"/>
         <!--#else-->
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.26"/>
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0"/>
         <!--#endif-->
     </ItemGroup>
 

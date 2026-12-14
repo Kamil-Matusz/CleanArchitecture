@@ -26,6 +26,9 @@ jobs:
         with:
           dotnet-version: '11.0.x'
 
+      - name: Build repository solution
+        run: dotnet build CleanArchitecture.sln -warnaserror
+
       - name: Pack template
         run: dotnet pack CleanArchitecture.Template.csproj -c Release -o ./dist -p:PackageVersion=0.0.0-ci
 

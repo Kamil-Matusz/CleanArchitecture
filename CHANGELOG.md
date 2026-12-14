@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Updated `Microsoft.AspNetCore.OpenApi` to 10.0.16 (.NET 10) and 9.0.23 (.NET 9); removes the vulnerable transitive `Microsoft.OpenApi` 2.0.0 (GHSA-v5pm-xwqc-g5wc)
 - Core layer has no external dependencies; removed `AddCore()` (Core holds no DI registrations)
-- Application layer no longer references the ASP.NET Core shared framework; it depends only on `Microsoft.Extensions.*.Abstractions` versioned per target framework
+- Application layer no longer references the ASP.NET Core shared framework; it depends only on `Microsoft.Extensions.*.Abstractions` versioned per target framework (built into the base framework on .NET 11, so not referenced there)
 - Controller registration moved from Infrastructure to Api (`Program.cs`); removed redundant `UseRouting()`
 ### Fixed
 - Projects generated with `--Framework net8.0` failed to compile (`AddOpenApi`/`MapOpenApi` do not exist in .NET 8); .NET 8 now uses Swashbuckle

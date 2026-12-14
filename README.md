@@ -1,150 +1,117 @@
-# Clean Architecture Template for .NET 8 / .NET 9 / .NET 10 / .NET 11
+# Clean Architecture Template for .NET
 
 [![NuGet](https://img.shields.io/nuget/v/My.CleanArchitecture.Pack?label=NuGet&logo=nuget)](https://www.nuget.org/packages/My.CleanArchitecture.Pack)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/My.CleanArchitecture.Pack?label=Downloads)](https://www.nuget.org/packages/My.CleanArchitecture.Pack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A lightweight, opinionated **`dotnet new` project template** for ASP.NET Core Web API applications following the principles of Clean Architecture (Onion Architecture).
+A lightweight **`dotnet new` template** for ASP.NET Core Web API applications built on Clean Architecture (Onion Architecture). It generates a four-layer solution with project references and dependency injection already wired up, and no sample code to delete.
 
-## Overview
-
-This template scaffolds a ready-to-use solution structured into four distinct layers:
-
-```
-Solution
-├── CleanArchitecture.Core            # Domain layer – entities, domain logic, abstractions
-├── CleanArchitecture.Application     # Application layer – use cases, service interfaces
-├── CleanArchitecture.Infrastructure  # Infrastructure layer – persistence, external services
-└── CleanArchitecture.Api             # Presentation layer – ASP.NET Core Web API (entry point)
-```
-
-### Layer Responsibilities
-
-| Layer | Responsibility |
-|---|---|
-| **Core** | Domain entities, value objects, domain events, and core abstractions. No external dependencies. |
-| **Application** | Application use cases, business rules, DTOs, and service interfaces. Depends only on Core. |
-| **Infrastructure** | Concrete implementations: databases, external APIs, messaging, etc. Depends on Application and Core. |
-| **Api** | ASP.NET Core Web API – controllers, middleware, and request/response pipeline. Depends on Application and Infrastructure. |
-
-### Dependency Flow
-
-```
-Api → Infrastructure → Application → Core
-```
-
-> The innermost layers (Core, Application) have **no knowledge** of outer layers, ensuring true separation of concerns.
-
-## Requirements
-
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10) (recommended, LTS), [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11), [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9), or [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8)
-
-## NuGet Package
-
-This template is published as a NuGet package and is available on **NuGet.org**:
-
-📦 **[My.CleanArchitecture.Pack](https://www.nuget.org/packages/My.CleanArchitecture.Pack)**
-
-You can install it directly using the .NET CLI without cloning this repository — see the [Installation](#installation) section below.
+Supports .NET 8, .NET 9, .NET 10 (default) and .NET 11.
 
 ## Quick Start
 
 ```bash
-# 1. Install the template
+# Install the template
 dotnet new install My.CleanArchitecture.Pack
 
-# 2. Scaffold a new project
+# Create a solution
 dotnet new clean-onion -n MyProject
 
-# 3. Navigate to the project and run the API
+# Run the API
 cd MyProject
 dotnet run --project MyProject.Api
 ```
 
-## Installation
+The API listens on `http://localhost:5068`. It has no endpoints until you add your first controller, so `/` returns 404. In the Development environment the API description is available at:
 
-Install the template from the NuGet package:
-
-```bash
-dotnet new install My.CleanArchitecture.Pack
-```
-
-Or pack and install it locally from the repository root:
-
-```bash
-# 1. Pack the template
-dotnet pack CleanArchitecture.Template.csproj -o dist
-
-# 2. Install the packed template
-dotnet new install ./dist/My.CleanArchitecture.Pack.1.0.0.nupkg
-```
-
-## Usage
-
-```bash
-dotnet new clean-onion -n MyProject
-```
-
-### Target Framework Selection
-
-By default, the template targets **.NET 10** (LTS). You can choose a different framework using the `--Framework` parameter:
-
-| Command | Target Framework |
+| Target framework | URL |
 |---|---|
-| `dotnet new clean-onion -n MyProject` | .NET 10 (default) |
-| `dotnet new clean-onion -n MyProject --Framework net11.0` | .NET 11 |
-| `dotnet new clean-onion -n MyProject --Framework net10.0` | .NET 10 LTS |
-| `dotnet new clean-onion -n MyProject --Framework net9.0` | .NET 9 |
-| `dotnet new clean-onion -n MyProject --Framework net8.0` | .NET 8 LTS |
+| .NET 9, .NET 10, .NET 11 | `http://localhost:5068/openapi/v1.json` (OpenAPI document) |
+| .NET 8 | `http://localhost:5068/swagger` (Swagger UI) |
 
-## Project Structure (after scaffolding)
+## Choosing the Target Framework
+
+Use the `--Framework` option (the name is case-sensitive):
+
+```bash
+dotnet new clean-onion -n MyProject --Framework net11.0
+```
+
+| Value | Target framework | End of support |
+|---|---|---|
+| `net11.0` | .NET 11 | November 2028 |
+| `net10.0` (default) | .NET 10 LTS | November 2028 |
+| `net9.0` | .NET 9 | Ended November 2026 |
+| `net8.0` | .NET 8 LTS | Ended November 2026 |
+
+You need the [.NET SDK](https://dotnet.microsoft.com/download) for the chosen framework or a newer one. For example, the .NET 10 SDK builds `net8.0`, `net9.0` and `net10.0` projects. Running the API also requires the matching ASP.NET Core runtime.
+
+## Generated Solution
 
 ```
 MyProject/
+├── MyProject.sln
 ├── MyProject.Core/
 │   └── MyProject.Core.csproj
 ├── MyProject.Application/
-│   └── Extensions.cs
+│   ├── Extensions.cs                  # AddApplication()
+│   └── MyProject.Application.csproj
 ├── MyProject.Infrastructure/
-│   └── Extensions.cs
-├── MyProject.Api/
-│   ├── Program.cs
-│   └── appsettings.json
-└── MyProject.sln
+│   ├── Extensions.cs                  # AddInfrastructure(), UseInfrastructure()
+│   └── MyProject.Infrastructure.csproj
+└── MyProject.Api/
+    ├── Program.cs
+    ├── appsettings.json
+    ├── appsettings.Development.json
+    ├── MyProject.Api.http
+    ├── MyProject.Api.csproj
+    └── Properties/
+        └── launchSettings.json
 ```
 
-## CLI Commands Reference
+### Layers
+
+| Layer | Responsibility | References |
+|---|---|---|
+| **Core** | Entities, value objects, domain events and domain abstractions | None |
+| **Application** | Use cases, DTOs and service interfaces | Core |
+| **Infrastructure** | Persistence, external APIs, messaging and other implementations | Application, Core |
+| **Api** | Controllers, middleware and application startup | Application, Infrastructure |
+
+Dependencies point inwards: Core and Application know nothing about Infrastructure or Api.
+
+### Where to Add Your Code
+
+- **Application services**: register them in `AddApplication()` in `MyProject.Application/Extensions.cs`.
+- **Databases, HTTP clients and other integrations**: register them in `AddInfrastructure()` in `MyProject.Infrastructure/Extensions.cs`.
+- **Infrastructure middleware**: add it in `UseInfrastructure()` in the same file.
+- **Controllers**: add them to `MyProject.Api`; `Program.cs` already registers and maps them.
+
+## Managing the Template
 
 | Action | Command |
 |---|---|
-| **Install template** | `dotnet new install My.CleanArchitecture.Pack` |
-| **Scaffold a project** | `dotnet new clean-onion -n MyProject` |
-| **Scaffold with specific framework** | `dotnet new clean-onion -n MyProject --Framework net9.0` |
-| **List installed templates** | `dotnet new list clean-onion` |
-| **Show template options** | `dotnet new clean-onion --help` |
-| **Update template** | `dotnet new install My.CleanArchitecture.Pack` |
-| **Uninstall template** | `dotnet new uninstall My.CleanArchitecture.Pack` |
+| Show template options | `dotnet new clean-onion --help` |
+| Update all installed templates | `dotnet new update` |
+| Uninstall | `dotnet new uninstall My.CleanArchitecture.Pack` |
 
-## Technology Stack
+## Local Development
 
-- **Runtime**: .NET 8 / .NET 9 / .NET 10 / .NET 11
-- **Framework**: ASP.NET Core Web API
-- **API Documentation**: Microsoft.AspNetCore.OpenApi (.NET 9 / .NET 10 / .NET 11), Swashbuckle (.NET 8)
-- **DI**: `Microsoft.Extensions.DependencyInjection`
-- **Language**: C# with nullable reference types enabled
+To try out changes to the template, install it straight from the repository root:
 
-## Changelog
+```bash
+dotnet new install .
+dotnet new clean-onion -n MyProject -o ../MyProject
+```
 
-See [CHANGELOG.md](CHANGELOG.md) for the full version history.
+Run `dotnet new uninstall .` from the same directory to remove it.
 
 ## Contributing
 
-Contributions are welcome! Feel free to open issues or pull requests.
+Issues and pull requests are welcome. CI generates and builds a solution for every supported framework with warnings treated as errors.
 
-## Author
-
-**Awahir**
+See [CHANGELOG.md](CHANGELOG.md) for the version history.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Created by **Awahir** and licensed under the [MIT License](LICENSE).

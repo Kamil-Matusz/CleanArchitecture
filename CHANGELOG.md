@@ -51,9 +51,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ASP.NET Core 9 Web API entry point with OpenAPI (Swagger) support in Development
 - Nullable reference types enabled by default
 
-[Unreleased]: https://github.com/Awahir/CleanArchitecture/compare/v1.0.4...HEAD
-[1.0.4]: https://github.com/Awahir/CleanArchitecture/compare/v1.0.3...v1.0.4
-[1.0.3]: https://github.com/Awahir/CleanArchitecture/compare/v1.0.2...v1.0.3
-[1.0.2]: https://github.com/Awahir/CleanArchitecture/compare/v1.0.1...v1.0.2
-[1.0.1]: https://github.com/Awahir/CleanArchitecture/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/Awahir/CleanArchitecture/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Kamil-Matusz/CleanArchitecture/compare/3ffb517...HEAD
+[1.0.4]: https://github.com/Kamil-Matusz/CleanArchitecture/compare/b1c9743...3ffb517
+[1.0.3]: https://github.com/Kamil-Matusz/CleanArchitecture/compare/e39f64c...b1c9743
+[1.0.2]: https://github.com/Kamil-Matusz/CleanArchitecture/compare/470d9aa...e39f64c
+[1.0.1]: https://github.com/Kamil-Matusz/CleanArchitecture/compare/30b31e1...470d9aa
+[1.0.0]: https://github.com/Kamil-Matusz/CleanArchitecture/tree/30b31e1
